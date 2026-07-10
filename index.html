@@ -452,18 +452,18 @@
   .doc .foot2{margin-top:var(--spacing-md);font-size:10.5px;color:var(--disabled-text)}
 
   /* ===== outreach ===== */
-  .stack-row{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:var(--spacing-md);align-items:stretch;padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md)}
-  .brick{border:1px solid var(--subtle-stroke);border-radius:var(--radius-md);corner-shape:squircle;padding:var(--spacing-lg) var(--spacing-xl);background:var(--alt-surface);display:flex;flex-direction:column;gap:3px}
-  .brick.pancake-run{background:var(--weak-branded-surface);border-color:var(--branded-stroke-01)}
-  .brick .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.453px;font-weight:var(--font-heavy);color:var(--disabled-text)}
-  .brick.pancake-run .eyebrow{color:var(--brand-text)}
-  .brick b{font-size:var(--fs-13);font-weight:var(--font-heavy)}
-  .brick small{font-size:var(--fs-11);color:var(--subtle-text);line-height:1.5}
-  .brick .stat{margin-top:auto;padding-top:var(--spacing-md);font-size:var(--fs-11);color:var(--disabled-text)}
-  .brick .stat b{font-size:var(--fs-11);color:var(--text)}
-  .stack-arrow{display:flex;align-items:center;justify-content:center;color:var(--disabled-text);font-size:15px}
-  .stack-note{padding:0 var(--spacing-xl) var(--spacing-xl);font-size:var(--fs-11);color:var(--disabled-text)}
-  .stack-note b{color:var(--subtle-text);font-weight:var(--font-heavy)}
+  .sig-row{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--spacing-md);padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md)}
+  .sig{border:1px solid var(--branded-stroke-01);background:var(--weak-branded-surface);border-radius:var(--radius-md);corner-shape:squircle;padding:var(--spacing-lg);display:flex;flex-direction:column;gap:2px;min-height:104px}
+  .sig b{font-size:var(--fs-12);font-weight:var(--font-heavy)}
+  .sig .cnt{font-size:22px;font-weight:var(--font-bold);letter-spacing:-.5px;color:var(--brand-text)}
+  .sig .cnt small{font-size:var(--fs-11);font-weight:var(--font-semibold);color:var(--subtle-text);letter-spacing:0}
+  .sig .last{font-size:var(--fs-11);color:var(--subtle-text);margin-top:auto}
+  .sig .last b{font-size:var(--fs-11)}
+  .sig.off{background:var(--alt-surface);border:1px dashed var(--stroke)}
+  .sig.off b{color:var(--subtle-text)}
+  .sig.off .last{color:var(--disabled-text)}
+  .sig .watch{margin-top:auto;align-self:flex-start;border:1px dashed var(--stroke);background:none;color:var(--subtle-text);border-radius:var(--radius-sm);corner-shape:squircle;padding:3px 10px;font-size:var(--fs-11);font-weight:var(--font-heavy)}
+  .sig .watch:hover{border-color:var(--strong-branded-surface);color:var(--brand-text);background:var(--surface)}
   .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-md);padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md)}
   .pipe-col{background:var(--alt-surface);border:1px solid var(--subtle-stroke);border-radius:var(--radius-md);corner-shape:squircle;padding:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-sm);min-height:132px}
   .pipe-col .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.453px;color:var(--disabled-text);font-weight:var(--font-heavy)}
@@ -902,30 +902,35 @@
         </div>
 
         <div class="card wide">
-          <div class="card-h"><h3>The outbound stack</h3><span class="sub">judgment in-house · execution bought and managed</span><span class="right">how this agent works</span></div>
-          <div class="stack-row">
-            <div class="brick pancake-run">
-              <span class="eyebrow">Signals · run by Pancake</span>
-              <b>Buying-intent watch</b>
-              <small>Launches, fundraises, growth hires — scored against <span style="color:var(--interactive-text)">gtm/ICP.md</span> before anyone hears from you.</small>
-              <span class="stat"><b>4 signals live</b> · 46 leads this week</span>
+          <div class="card-h"><h3>Signals</h3><span class="sub">3 live · leads sourced the moment intent shows</span><span class="right num">46 leads this week</span></div>
+          <div class="sig-row">
+            <div class="sig">
+              <b>Just launched</b>
+              <span class="cnt num">18 <small>leads / wk</small></span>
+              <span class="last">last hit <b>2h ago</b> — Loopwork, #3 on PH</span>
             </div>
-            <span class="stack-arrow" aria-hidden="true">→</span>
-            <div class="brick">
-              <span class="eyebrow">Sequencer · managed tool</span>
-              <b>Lemlist — set up for you</b>
-              <small>Bought like a CMO buys tools: Pancake configured it, watches deliverability, and can swap it later. Your account, your domain.</small>
-              <span class="stat"><b>$59/mo</b> · billed transparently</span>
+            <div class="sig">
+              <b>Raised &lt; 90 days</b>
+              <span class="cnt num">16 <small>leads / wk</small></span>
+              <span class="last">replies <b>3× baseline</b> — best signal</span>
             </div>
-            <span class="stack-arrow" aria-hidden="true">→</span>
-            <div class="brick">
-              <span class="eyebrow">Pipeline · synced back</span>
-              <b>Read-only, from the source</b>
-              <small>Lemlist’s API is the source of truth. Pancake reports what it says — never what it hopes happened.</small>
-              <span class="stat"><b>Synced 4m ago</b> · auto, every 15m</span>
+            <div class="sig">
+              <b>Hiring growth / sales</b>
+              <span class="cnt num">12 <small>leads / wk</small></span>
+              <span class="last"><b>4 in sequence</b> · 1 replied</span>
+            </div>
+            <div class="sig off">
+              <b>Competitor mentions</b>
+              <span class="last">people evaluating alternatives</span>
+              <button class="watch">+ Watch</button>
+            </div>
+            <div class="sig off">
+              <b>Tech stack changes</b>
+              <span class="last">tools installed or dropped</span>
+              <button class="watch">+ Watch</button>
             </div>
           </div>
-          <p class="stack-note"><b>The rule:</b> judgment stays in-house — ICP, signals, copy, strategy. Commodity sending is bought, not rebuilt.</p>
+          <div class="foot"><span>Leads advance only if they score ≥ 80 against <span style="color:var(--interactive-text)">gtm/ICP.md</span></span><span class="num">next scan 07:00</span></div>
         </div>
 
         <div class="card wide">
