@@ -451,6 +451,35 @@
   .doc p{margin-top:var(--spacing-md);font-size:var(--fs-12);color:var(--subtle-text)}
   .doc .foot2{margin-top:var(--spacing-md);font-size:10.5px;color:var(--disabled-text)}
 
+  /* ===== outreach ===== */
+  .stack-row{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:var(--spacing-md);align-items:stretch;padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md)}
+  .brick{border:1px solid var(--subtle-stroke);border-radius:var(--radius-md);corner-shape:squircle;padding:var(--spacing-lg) var(--spacing-xl);background:var(--alt-surface);display:flex;flex-direction:column;gap:3px}
+  .brick.pancake-run{background:var(--weak-branded-surface);border-color:var(--branded-stroke-01)}
+  .brick .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.453px;font-weight:var(--font-heavy);color:var(--disabled-text)}
+  .brick.pancake-run .eyebrow{color:var(--brand-text)}
+  .brick b{font-size:var(--fs-13);font-weight:var(--font-heavy)}
+  .brick small{font-size:var(--fs-11);color:var(--subtle-text);line-height:1.5}
+  .brick .stat{margin-top:auto;padding-top:var(--spacing-md);font-size:var(--fs-11);color:var(--disabled-text)}
+  .brick .stat b{font-size:var(--fs-11);color:var(--text)}
+  .stack-arrow{display:flex;align-items:center;justify-content:center;color:var(--disabled-text);font-size:15px}
+  .stack-note{padding:0 var(--spacing-xl) var(--spacing-xl);font-size:var(--fs-11);color:var(--disabled-text)}
+  .stack-note b{color:var(--subtle-text);font-weight:var(--font-heavy)}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-md);padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md)}
+  .pipe-col{background:var(--alt-surface);border:1px solid var(--subtle-stroke);border-radius:var(--radius-md);corner-shape:squircle;padding:var(--spacing-lg);display:flex;flex-direction:column;gap:var(--spacing-sm);min-height:132px}
+  .pipe-col .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.453px;color:var(--disabled-text);font-weight:var(--font-heavy)}
+  .pipe-col .cnt{font-size:22px;font-weight:var(--font-bold);letter-spacing:-.5px}
+  .pipe-col .lead{font-size:var(--fs-11);color:var(--subtle-text);border-top:1px solid var(--subtle-stroke);padding-top:var(--spacing-sm);line-height:1.45}
+  .pipe-col .lead b{color:var(--text);font-weight:var(--font-semibold)}
+  .pipe-col.hot{background:var(--surface);border-color:var(--branded-stroke-01)}
+  .pipe-col.hot .lbl{color:var(--brand-text)}
+  .spend2{padding:var(--spacing-lg) var(--spacing-xl) var(--spacing-md);display:flex;flex-direction:column;gap:var(--spacing-lg)}
+  .spend2 .line b{font-size:var(--fs-13);font-weight:var(--font-heavy)}
+  .spend2 .line small{font-size:var(--fs-11);color:var(--subtle-text);display:block}
+  .spend2 .line .row{display:flex;align-items:baseline;gap:var(--spacing-md)}
+  .spend2 .line .row .amt{margin-left:auto;font-size:var(--fs-13);font-weight:var(--font-heavy)}
+  .spend2 .bar2{margin-top:var(--spacing-sm);height:6px;background:var(--palette-chrome-30);border-radius:3px;overflow:hidden}
+  .spend2 .bar2 i{display:block;height:100%;background:var(--strong-branded-surface);border-radius:3px}
+
   /* ===== locked chat ===== */
   .chat{position:fixed;right:24px;bottom:24px;width:312px;background:var(--surface);border:1px solid var(--stroke);border-radius:var(--radius-lg);corner-shape:squircle;box-shadow:0 18px 44px rgba(44,0,42,.16);z-index:20;overflow:hidden}
   .chat-h{display:flex;align-items:center;gap:var(--spacing-md);padding:var(--spacing-lg) var(--spacing-xl);border-bottom:1px solid var(--subtle-stroke);cursor:pointer;user-select:none}
@@ -531,7 +560,7 @@
     <button class="nav-item"><span class="dot live"></span>LinkedIn Agent<span class="lv num">Lv 2</span></button>
     <button class="nav-item"><span class="dot live"></span>X Agent<span class="lv num">Lv 2</span></button>
     <button class="nav-item" data-screen="onboard"><span class="dot off"></span>Reddit Agent<span class="lv num">hire</span></button>
-    <button class="nav-item"><span class="dot off"></span>Outreach Agent<span class="lv">hire</span></button>
+    <button class="nav-item" data-screen="outreach-hire" id="nav-outreach"><span class="dot off"></span>Outreach Agent<span class="lv">hire</span></button>
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -597,10 +626,10 @@
                 <p class="desc">Builds ICP-matched lead lists with enrichment.</p>
                 <button class="hire">+ Hire</button>
               </div>
-              <div class="rc idle">
+              <div class="rc idle" id="rc-outreach">
                 <div class="rc-top"><span class="glyph">out</span><div><b>Outreach</b><small>inactive</small></div></div>
-                <p class="desc">Runs sequences via Lemlist, Gojiberi or Heyreach.</p>
-                <button class="hire">+ Hire</button>
+                <p class="desc">Finds buyers showing intent, writes like you, manages the sequencer — every send verified.</p>
+                <button class="hire" id="hire-outreach">+ Hire</button>
               </div>
               <div class="rc idle build">
                 <div class="rc-top"><span class="glyph">+</span><div><b>Build your own</b><small>custom</small></div></div>
@@ -816,6 +845,188 @@
         </div>
         <div class="card ob-card" id="ob-card"></div>
         <p class="ob-kbd">Press <b>1–4</b> to pick an answer · <b>Esc</b> to go back</p>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: OUTREACH HIRE ============ -->
+    <section class="screen" id="screen-outreach-hire">
+      <div class="ob-wrap">
+        <div class="ob-head">
+          <span class="glyph hue-p">out</span>
+          <div><b>Hire your Outreach Agent</b><small>Finds buyers showing intent, writes like you — and manages a sequencer, so every send is a verified fact.</small></div>
+          <span class="ob-prog"><i id="obr-prog" style="width:0%"></i></span>
+          <span class="ob-stepnum num" id="obr-stepnum"></span>
+        </div>
+        <div class="card ob-card" id="obr-card"></div>
+        <p class="ob-kbd">Press <b>1–4</b> to pick an answer · <b>Esc</b> to go back</p>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: OUTREACH AGENT ============ -->
+    <section class="screen" id="screen-outreach">
+      <div class="ag-head">
+        <div class="ag-avatar" style="background:var(--weak-branded-surface);border-color:var(--branded-stroke-01);color:var(--brand-text)">out</div>
+        <div>
+          <h2>Outreach Agent</h2>
+          <div class="meta">
+            <span class="badge" data-variant="success">Active</span>
+            <span class="badge" data-variant="brand">Lv 1</span>
+            <span class="xp"><i style="width:60%;background:var(--strong-branded-surface)"></i></span>
+            <span class="xp-note num">60% to Lv 2 · levels track qualified replies</span>
+          </div>
+        </div>
+        <div class="autonomy">
+          <label>Autonomy</label>
+          <div class="seg" id="autonomy-seg-out">
+            <button data-a="0" class="on">L1 · Apprentice</button>
+            <button data-a="1">L2 · Copilot</button>
+            <button data-a="2">L3 · Autonomous</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ag-grid">
+        <div class="card wide">
+          <div class="card-h"><h3>North star — qualified replies per week</h3><span class="right">since hire · 3 weeks ago</span></div>
+          <div class="chart-meta"><span class="big num">9</span><span class="delta num">▲ 4 vs last week</span></div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 600 110" width="100%" height="110" preserveAspectRatio="none" aria-label="Qualified replies per week, rising from zero to nine">
+              <line x1="0" y1="30" x2="600" y2="30" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="0" y1="60" x2="600" y2="60" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="0" y1="90" x2="600" y2="90" stroke="var(--grid-line)" stroke-width="1"/>
+              <polygon points="10,104 93,103 176,96 259,88 342,76 425,62 508,56 590,26 590,110 10,110" fill="var(--palette-pink-10)" opacity=".55"/>
+              <polyline points="10,104 93,103 176,96 259,88 342,76 425,62 508,56 590,26" fill="none" stroke="var(--chart-brand)" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="590" cy="26" r="3.5" fill="var(--chart-brand)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card wide">
+          <div class="card-h"><h3>The outbound stack</h3><span class="sub">judgment in-house · execution bought and managed</span><span class="right">how this agent works</span></div>
+          <div class="stack-row">
+            <div class="brick pancake-run">
+              <span class="eyebrow">Signals · run by Pancake</span>
+              <b>Buying-intent watch</b>
+              <small>Launches, fundraises, growth hires — scored against <span style="color:var(--interactive-text)">gtm/ICP.md</span> before anyone hears from you.</small>
+              <span class="stat"><b>4 signals live</b> · 46 leads this week</span>
+            </div>
+            <span class="stack-arrow" aria-hidden="true">→</span>
+            <div class="brick">
+              <span class="eyebrow">Sequencer · managed tool</span>
+              <b>Lemlist — set up for you</b>
+              <small>Bought like a CMO buys tools: Pancake configured it, watches deliverability, and can swap it later. Your account, your domain.</small>
+              <span class="stat"><b>$59/mo</b> · billed transparently</span>
+            </div>
+            <span class="stack-arrow" aria-hidden="true">→</span>
+            <div class="brick">
+              <span class="eyebrow">Pipeline · synced back</span>
+              <b>Read-only, from the source</b>
+              <small>Lemlist’s API is the source of truth. Pancake reports what it says — never what it hopes happened.</small>
+              <span class="stat"><b>Synced 4m ago</b> · auto, every 15m</span>
+            </div>
+          </div>
+          <p class="stack-note"><b>The rule:</b> judgment stays in-house — ICP, signals, copy, strategy. Commodity sending is bought, not rebuilt.</p>
+        </div>
+
+        <div class="card wide">
+          <div class="card-h"><h3>Pipeline</h3><span class="sub">read-only · synced from Lemlist</span><span class="right">if it isn’t here, it didn’t happen</span></div>
+          <div class="pipe">
+            <div class="pipe-col">
+              <span class="lbl">Sourced</span>
+              <span class="cnt num">214</span>
+              <span class="lead">41 this week from <b>raised-seed</b> signal</span>
+              <span class="lead">ICP fit ≥ 80 required to advance</span>
+            </div>
+            <div class="pipe-col">
+              <span class="lbl">Contacted</span>
+              <span class="cnt num">128</span>
+              <span class="lead"><b>96 sends verified</b> · 0 unproven</span>
+              <span class="lead">step 1–3 · 6-day cadence</span>
+            </div>
+            <div class="pipe-col">
+              <span class="lbl">Replied</span>
+              <span class="cnt num">19</span>
+              <span class="lead"><b>Maya K. · Loopwork</b> — “send me your setup”</span>
+              <span class="lead"><b>Tomás R. · Ferrite</b> — “timing is right”</span>
+            </div>
+            <div class="pipe-col hot">
+              <span class="lbl">Meeting</span>
+              <span class="cnt num">4</span>
+              <span class="lead"><b>Thu 14:00</b> — Anna S. (Brontide)</span>
+              <span class="lead"><b>Fri 10:30</b> — Jules V. (Kanso)</span>
+            </div>
+          </div>
+          <div class="foot"><span>Numbers come from the sequencer, not the agent’s memory</span><span class="num">last sync 4m ago · ok</span></div>
+        </div>
+
+        <div class="card wide">
+          <div class="card-h"><h3>Action ledger</h3><span class="sub">every send checked against the Lemlist API before it’s reported</span><span class="right num">this week · $2.10</span></div>
+          <div class="tbl-scroll">
+          <table class="tbl">
+            <thead><tr><th>Action</th><th>Workflow</th><th>Status</th><th>Proof</th><th>Cost</th><th>When</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Step 3 follow-ups → 31 leads (day-6 cadence)</td><td class="mono">sequencing</td><td><span class="badge" data-variant="brand-alt-2">Scheduled</span></td><td class="num" style="color:var(--disabled-text)">—</td><td class="num">~$0.12</td><td class="num">Thu 08:10</td><td class="xcell"><button class="xbtn" aria-label="Stop this action" title="Stop this action">✕</button></td></tr>
+              <tr><td>Weekly outbound report → your inbox + Slack</td><td class="mono">outbound_report</td><td><span class="badge" data-variant="brand-alt-2">Scheduled</span></td><td class="num" style="color:var(--disabled-text)">—</td><td class="num">~$0.08</td><td class="num">Mon 09:00</td><td class="xcell"><button class="xbtn" aria-label="Stop this action" title="Stop this action">✕</button></td></tr>
+              <tr><td>Sent step 2 → 38 leads · 3 bounces auto-removed</td><td class="mono">sequencing</td><td><span class="badge" data-variant="success">Verified</span></td><td class="mono num">lm_8f3a2 ↗</td><td class="num">$0.14</td><td class="num">2h ago</td><td class="xcell"></td></tr>
+              <tr><td>Sourced 46 leads from “raised seed” signal — 41 passed ICP fit</td><td class="mono">signal_watch</td><td><span class="badge" data-variant="success">Done</span></td><td class="num" style="color:var(--disabled-text)">—</td><td class="num">$0.38</td><td class="num">6h ago</td><td class="xcell"></td></tr>
+              <tr><td>Maya K. (Loopwork) replied — triaged qualified, meeting proposed</td><td class="mono">reply_triage</td><td><span class="badge" data-variant="success">Verified</span></td><td class="mono num">lm_9c114 ↗</td><td class="num">$0.05</td><td class="num">1d ago</td><td class="xcell"></td></tr>
+              <tr><td>Saved learning: “built with Claude Code” openers reply 3× vs generic</td><td class="mono">save_learning</td><td><span class="badge" data-variant="success">Done</span></td><td class="num" style="color:var(--disabled-text)">—</td><td class="num">$0.03</td><td class="num">2d ago</td><td class="xcell"></td></tr>
+              <tr><td>Sequence v2 copy — objection-led opener, waiting on your approval</td><td class="mono">copy_drafting</td><td><span class="badge">To do</span></td><td class="num" style="color:var(--disabled-text)">—</td><td class="num">—</td><td class="num">—</td><td class="xcell"><button class="xbtn" aria-label="Stop this action" title="Stop this action">✕</button></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="foot"><span>This month: 96 sends · 96 verified against Lemlist</span><span style="color:var(--positive-text);font-weight:var(--font-heavy)">0 reported without proof</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Workflows</h3><span class="right">at L1 · Apprentice</span></div>
+          <div class="wf">
+            <div class="wf-item"><div><b>Signal watching</b><small>daily scan of launches, fundraises and growth hires vs your ICP</small></div><span class="badge" data-variant="success">auto</span><span class="toggle on"><i></i></span></div>
+            <div class="wf-item"><div><b>Lead sourcing &amp; enrichment</b><small>ICP-fit batches with verified emails; you approve every list</small></div><span class="badge" data-variant="success">auto</span><span class="toggle on"><i></i></span></div>
+            <div class="wf-item"><div><b>Copy drafting</b><small>sequences in your voice, sourced from your docs</small></div><span class="badge" data-variant="warning">approval</span><span class="toggle on"><i></i></span></div>
+            <div class="wf-item"><div><b>Sequence sending</b><small>via Lemlist — at L1 every email is approved before it moves</small></div><span class="badge" data-variant="warning">approval</span><span class="toggle on"><i></i></span></div>
+            <div class="wf-item"><div><b>Reply triage</b><small>qualifies replies, proposes meetings, flags objections to your docs</small></div><span class="badge" data-variant="success">auto</span><span class="toggle on"><i></i></span></div>
+            <div class="wf-item"><div><b>Weekly outbound report</b><small>verified numbers only: sends, replies, pipeline, spend</small></div><span class="badge" data-variant="success">auto</span><span class="toggle on"><i></i></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Spend</h3><span class="right">two lines · no surprises</span></div>
+          <div class="spend2">
+            <div class="line">
+              <div class="row"><b>Pancake work</b><span class="amt num">$8.40 <span style="color:var(--disabled-text);font-weight:400">/ $25 cap</span></span></div>
+              <small>sourcing, copy, triage, reporting — metered per action</small>
+              <div class="bar2"><i style="width:34%"></i></div>
+            </div>
+            <div class="line">
+              <div class="row"><b>Tools it manages</b><span class="amt num">$59.00 <span style="color:var(--disabled-text);font-weight:400">/ mo flat</span></span></div>
+              <small>Lemlist subscription · renews Aug 1 · cancel anytime</small>
+            </div>
+          </div>
+          <div class="foot"><span>Hard stop at the cap — it asks before crossing</span><span>alert at 80%</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Skill files</h3><span class="right">markdown · editable</span></div>
+          <div class="skills">
+            <div class="skill"><code>signal-playbook.md</code><small>raised-seed + hiring growth = hottest combo</small><span class="badge" data-variant="success">agent-created</span></div>
+            <div class="skill"><code>icebreaker-formats.md</code><small>3 openers, signal-led, zero flattery</small><span class="badge" data-variant="brand">customized</span></div>
+            <div class="skill"><code>follow-up-cadence.md</code><small>3 steps over 6 days, breakup at day 14</small><span class="badge">template</span></div>
+            <div class="skill"><code>objection-handling.md</code><small>seeded from gtm/Objections.md</small><span class="badge">template</span></div>
+            <button class="addskill">+ Import or create a skill file</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Shared context</h3><span class="right">synced 4m ago</span></div>
+          <div class="sync-body">
+            Reads <span class="file">gtm/ICP.md</span>, <span class="file">gtm/Positioning.md</span>, <span class="file">gtm/Objections.md</span> before every sequence.
+            <ul class="sync-list">
+              <li><span class="arrow">→</span><span>Wrote “‘built with Claude Code’ openers reply 3×” — now used by <b>LinkedIn</b> and <b>X</b> agents</span></li>
+              <li><span class="arrow">→</span><span>Watches <span class="file">gtm/ICP.md</span> — an ICP change pauses live sequences for your review</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1079,14 +1290,16 @@ read_by: all agents, before every action
   // screen switching
   const navItems = document.querySelectorAll('.nav-item[data-screen]');
   const screens = document.querySelectorAll('.screen');
-  const titles = {hq:'HQ', agent:'SEO Agent', brain:'Docs', analytics:'Analytics', inbox:'Inbox', onboard:'Hire Reddit Agent'};
+  const titles = {hq:'HQ', agent:'SEO Agent', brain:'Docs', analytics:'Analytics', inbox:'Inbox', onboard:'Hire Reddit Agent', 'outreach-hire':'Hire Outreach Agent', outreach:'Outreach Agent'};
   const crumbs = {
     hq:'Pancake · Monday, July 6',
     agent:'Team · hired 8 weeks ago',
     brain:'Plain markdown · written and read by your team as they work',
     analytics:'Live from Google Analytics, Stripe &amp; your docs',
     inbox:'3 items need you · everything else was handled',
-    onboard:'A few questions · about 2 minutes · change anything later'
+    onboard:'A few questions · about 2 minutes · change anything later',
+    'outreach-hire':'A few questions · about 2 minutes · change anything later',
+    outreach:'Team · every send verified against Lemlist · synced 4m ago'
   };
   function showScreen(key) {
     screens.forEach(s => s.classList.toggle('on', s.id === 'screen-' + key));
@@ -1094,7 +1307,7 @@ read_by: all agents, before every action
     document.getElementById('top-title').textContent = titles[key];
     document.getElementById('top-crumb').innerHTML = crumbs[key];
     document.body.classList.toggle('on-hq', key === 'hq');
-    document.body.classList.toggle('on-onboard', key === 'onboard');
+    document.body.classList.toggle('on-onboard', key === 'onboard' || key === 'outreach-hire');
     window.scrollTo(0, 0);
   }
   navItems.forEach(item => item.addEventListener('click', () => {
@@ -1242,6 +1455,185 @@ read_by: all agents, before every action
   });
   obRender();
 
+  // ===== Outreach agent hire =====
+  const OBR_STEPS = [
+    {id:'goal', q:'What should outbound win first?', ctx:'Its north star. Levels and the weekly report track this — with verified numbers, never estimates.', custom:true, opts:[
+      {t:'Meetings with ICP-fit buyers', d:'Qualified replies that become booked calls — quality over volume', rec:true},
+      {t:'Replies that test our positioning', d:'Smaller batches, message variants, learnings written back to your docs'},
+      {t:'Pipeline for a launch window', d:'Time-boxed push — higher volume for two weeks, then back to steady'}]},
+    {id:'who', q:'Who is it reaching out to?', custom:true, opts:[
+      {t:'My company docs', d:'gtm/ICP.md and Positioning.md — already in Pancake, always current', rec:true},
+      {t:'Describe it now', d:'It drafts an ICP brief from your answer and saves it to your docs'},
+      {t:'A list I already have', d:'Upload a CSV — it enriches, dedupes and scores it against your ICP'}]},
+    {id:'signals', q:'Which buying signals should it watch?', ctx:'Signal watching runs in-house — leads arrive scored against your ICP, tagged with the signal that surfaced them.', type:'multi', rows:[
+      {t:'Just launched', d:'Product Hunt, Hacker News, new app-store arrivals', on:true},
+      {t:'Raised in the last 90 days', d:'Fresh budget, new growth targets', on:true},
+      {t:'Hiring for growth or sales', d:'Job boards — the clearest “ready to buy” tell', on:true},
+      {t:'Competitor mentions', d:'People evaluating or complaining about alternatives', on:false},
+      {t:'Tech stack changes', d:'Installed or dropped tools in your category', on:false}]},
+    {id:'sequencer', q:'Sending needs a sequencer — how do you want it?', ctx:'Pancake doesn’t rebuild commodity sending. It buys and manages the best tool, like a CMO would — and the tool’s API becomes the source of truth for what was actually sent.', opts:[
+      {t:'Set up Lemlist for me', d:'$59/mo billed transparently as a tool cost — configured, monitored, cancel anytime', rec:true},
+      {t:'Connect my existing Lemlist', d:'Keeps your warm domain, history and templates'},
+      {t:'HeyReach — LinkedIn-first', d:'$79/mo — if your buyers live on LinkedIn, not email'}]},
+    {id:'identity', q:'Whose name is on the emails?', ctx:'It only ever sends from accounts you own — never a rented sender. Replies land in your real inbox.', opts:[
+      {t:'Me, from my work address', d:'OAuth connect — you stay the sender of record', rec:true},
+      {t:'A new alias on my domain', d:'Two-week warm-up before any real volume'},
+      {t:'Decide later', d:'It can source, score and draft in the meantime — sending stays locked'}]},
+    {id:'workflows', q:'Which workflows start on day one?', ctx:'The recommended set is pre-selected. Sending stays locked until you approve the first sequence.', type:'multi', rows:[
+      {t:'Signal watching', d:'Daily scan of launches, fundraises and hires vs your ICP', on:true},
+      {t:'Lead sourcing & enrichment', d:'ICP-fit batches with verified emails — you approve every list', on:true},
+      {t:'Copy drafting', d:'Sequences in your voice, sourced from your docs', on:true},
+      {t:'Sequence sending', d:'Locked until your first approval — then runs via the sequencer', on:false},
+      {t:'Reply triage', d:'Qualifies replies, proposes meetings, flags objections', on:true},
+      {t:'Weekly outbound report', d:'Verified numbers only: sends, replies, pipeline, spend', on:true}]},
+    {id:'autonomy', q:'How much can it send without you?', ctx:'Trust is earned: Copilot unlocks per sequence after 20 approved emails with zero spam flags.', opts:[
+      {t:'Everything starts as Apprentice', d:'Every email approved before it sends — it proposes upgrades as trust builds', rec:true},
+      {t:'Copilot on follow-ups', d:'You approve each sequence once; follow-up steps then send on schedule'},
+      {t:'Fully autonomous', d:'Sends without approval — you review the weekly verified report; caps still apply'}]},
+    {id:'budget', q:'Monthly budget cap?', ctx:'Two lines, metered separately: Pancake’s own work, and the tools it manages. Hard stop at the cap — it asks before crossing.', custom:true, opts:[
+      {t:'$25 Pancake + $59 Lemlist', d:'Right for ~150 leads a month through a 3-step sequence', rec:true},
+      {t:'$50 Pancake + tools', d:'Launch windows and bigger batches'},
+      {t:'$10 Pancake + tools', d:'Slow ramp while trust builds'}]}
+  ];
+  const OBR_LABELS = {goal:'Optimizes for', who:'Reaching', signals:'Signals watched', sequencer:'Sequencer', identity:'Sends as', workflows:'Day-one workflows', autonomy:'Autonomy', budget:'Budget cap'};
+  const obr = {step:0, answers:{}};
+  const obrCard = document.getElementById('obr-card');
+
+  function obrRender() {
+    const total = OBR_STEPS.length;
+    const done = obr.step >= total;
+    document.getElementById('obr-prog').style.width = (done ? 100 : (obr.step / total) * 100) + '%';
+    document.getElementById('obr-stepnum').textContent = done ? 'done' : (obr.step + 1) + ' / ' + total;
+    if (done) return obrRenderDone();
+    const s = OBR_STEPS[obr.step];
+    let h = '<div class="ob-q">' + s.q + '</div>';
+    if (s.ctx) h += '<p class="ob-ctx">' + s.ctx + '</p>';
+    if (s.type === 'multi') {
+      h += s.rows.map((r, i) =>
+        '<div class="ob-row"><div><b>' + r.t + '</b><small>' + r.d + '</small></div>' +
+        '<span class="toggle' + (r.on ? ' on' : '') + '" data-i="' + i + '" role="switch" aria-checked="' + r.on + '" tabindex="0"><i></i></span></div>').join('');
+      h += '<div class="ob-foot"><button class="ob-back" data-ob-back>← Back</button><button class="btn-c" data-ob-continue>Continue</button></div>';
+    } else {
+      h += s.opts.map((o, i) =>
+        '<button class="ob-opt" data-i="' + i + '"><span class="n num">' + (i + 1) + '</span><div><b>' + o.t + '</b><small>' + o.d + '</small></div>' +
+        (o.rec ? '<span class="badge" data-variant="success">Recommended</span>' : '') + '</button>').join('');
+      if (s.custom) {
+        h += '<button class="ob-opt" data-own><span class="n num">' + (s.opts.length + 1) + '</span><div><b>Write your own…</b></div></button>';
+        h += '<div class="ob-own" style="display:none"><input type="text" placeholder="Type your answer and press Enter" aria-label="Your own answer"><button class="btn-c" data-ob-submit>OK</button></div>';
+      }
+      h += '<div class="ob-foot"><button class="ob-back" data-ob-back' + (obr.step === 0 ? ' style="visibility:hidden"' : '') + '>← Back</button></div>';
+    }
+    obrCard.innerHTML = h;
+
+    obrCard.querySelectorAll('.ob-opt[data-i]').forEach(btn => btn.addEventListener('click', () => {
+      obr.answers[s.id] = s.opts[parseInt(btn.dataset.i, 10)].t;
+      obr.step++; obrRender();
+    }));
+    const ownBtn = obrCard.querySelector('[data-own]');
+    if (ownBtn) ownBtn.addEventListener('click', () => {
+      const row = obrCard.querySelector('.ob-own');
+      row.style.display = 'flex'; row.querySelector('input').focus();
+    });
+    const ownRow = obrCard.querySelector('.ob-own');
+    if (ownRow) {
+      const submit = () => {
+        const v = ownRow.querySelector('input').value.trim();
+        if (!v) return;
+        obr.answers[s.id] = v; obr.step++; obrRender();
+      };
+      ownRow.querySelector('[data-ob-submit]').addEventListener('click', submit);
+      ownRow.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+    }
+    obrCard.querySelectorAll('.ob-row .toggle').forEach(t => {
+      const flip = () => {
+        const r = s.rows[parseInt(t.dataset.i, 10)];
+        r.on = !r.on;
+        t.classList.toggle('on', r.on); t.setAttribute('aria-checked', r.on);
+      };
+      t.addEventListener('click', flip);
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+    const cont = obrCard.querySelector('[data-ob-continue]');
+    if (cont) cont.addEventListener('click', () => {
+      obr.answers[s.id] = s.rows.filter(r => r.on).map(r => r.t).join(', ');
+      obr.step++; obrRender();
+    });
+    const back = obrCard.querySelector('[data-ob-back]');
+    if (back) back.addEventListener('click', () => { if (obr.step > 0) { obr.step--; obrRender(); } });
+  }
+
+  function obrRenderDone() {
+    obrCard.innerHTML =
+      '<div class="ob-q">Outreach Agent joins your team</div>' +
+      '<p class="ob-ctx">Hired as an Apprentice. Nothing sends until you approve the first sequence — and nothing is ever reported done without proof from the sequencer.</p>' +
+      '<div class="ob-sum">' + Object.keys(obr.answers).map(k =>
+        '<div><span class="k">' + OBR_LABELS[k] + '</span><span class="v">' + obr.answers[k] + '</span></div>').join('') + '</div>' +
+      '<div class="ob-note"><b>First up:</b> it pulls this week’s signals, builds a 40-lead sample scored against your ICP, and drafts sequence v1 into your inbox. You approve the list and the copy before a single email moves.</div>' +
+      '<div class="ob-foot"><button class="ob-back" data-ob-back>← Back</button><button class="btn-c" data-ob-finish>Done — open its dashboard →</button></div>';
+    obrCard.querySelector('[data-ob-back]').addEventListener('click', () => { obr.step--; obrRender(); });
+    obrCard.querySelector('[data-ob-finish]').addEventListener('click', () => { hireOutreach(); showScreen('outreach'); });
+  }
+
+  function obrStart() { obr.step = 0; obr.answers = {}; obrRender(); showScreen('outreach-hire'); }
+  document.getElementById('hire-outreach').addEventListener('click', e => { e.stopPropagation(); obrStart(); });
+  document.getElementById('nav-outreach').addEventListener('click', () => {
+    if (document.getElementById('nav-outreach').dataset.screen === 'outreach-hire') obrStart();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('screen-outreach-hire').classList.contains('on')) return;
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'Escape') { const b = obrCard.querySelector('[data-ob-back]'); if (b) b.click(); return; }
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4) {
+      const opts = obrCard.querySelectorAll('.ob-opt');
+      if (opts[n - 1]) opts[n - 1].click();
+    }
+  });
+  obrRender();
+
+  // hiring completes: sidebar + HQ tile flip live, first approval lands in the inbox
+  let outreachHired = false;
+  function hireOutreach() {
+    if (outreachHired) return;
+    outreachHired = true;
+    const nav = document.getElementById('nav-outreach');
+    nav.dataset.screen = 'outreach';
+    nav.innerHTML = '<span class="dot live"></span>Outreach Agent<span class="lv num">Lv 1</span>';
+    const tile = document.getElementById('rc-outreach');
+    tile.className = 'rc active';
+    tile.innerHTML =
+      '<div class="rc-top"><span class="glyph hue-p">out</span><div><b>Outreach</b><small>sequence v1 live</small></div><span class="badge lvchip" data-variant="brand">Lv 1</span></div>' +
+      '<svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><polyline points="2,21 16,21 30,19 44,17 58,14 72,12 86,9 98,5" fill="none" stroke="var(--chart-brand)" stroke-width="1.5"/></svg>' +
+      '<div class="rc-foot num"><span>9 replies / wk</span><span>$8.40 + tools</span></div>';
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    const go = () => showScreen('outreach');
+    tile.addEventListener('click', go);
+    tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    const rosterHead = document.querySelector('#screen-hq .orbit-head p');
+    if (rosterHead) rosterHead.textContent = '4 agents active · 4 available to hire · everything they learn is shared automatically';
+    // first approval request appears in the inbox
+    IB.push({who:'out', from:'Outreach Agent', sub:'sequence_launch · autonomy 0 · cost so far $0.42', badge:'Needs approval', bv:'warning',
+      title:'Sequence v1 ready — 38 leads, 3 steps, nothing sends yet',
+      preview:'<span class="pv-strong">Opener (signal-led): “Saw you launched on Product Hunt Tuesday — congrats on #3. Built with a two-person team, right? That’s exactly the week Pancake was made for…”</span><br><br>38 leads scored ≥ 80 against gtm/ICP.md · 3-step cadence over 6 days · breakup at day 14.<br><br>⚑ Nothing sends until you approve. After launch, every send is verified against Lemlist before it’s reported.',
+      meta:'<span><b>List:</b> 38 leads · 4 signals</span><span><b>Sender:</b> your work address</span><span><b>Tone check:</b> passed vs writing-style.md</span>',
+      actions:['Approve & launch','Edit copy','Review list']});
+    const sec = document.querySelector('#screen-inbox .ib-sec');
+    if (sec) {
+      sec.textContent = 'Needs you — 4';
+      const btn = document.createElement('button');
+      btn.className = 'ib-item';
+      btn.dataset.ib = IB.length - 1;
+      btn.innerHTML = '<span class="who hue-p">out</span><div><div class="tt">Sequence v1 ready for launch</div><div class="snip">38 leads · 3 steps · nothing sends until you approve</div></div><div class="meta"><span class="when num">now</span><span class="undot"></span></div>';
+      btn.addEventListener('click', () => selectIb(btn));
+      sec.after(btn);
+    }
+    const pill = document.querySelector('.nav-item[data-screen="inbox"] .pill');
+    if (pill) pill.textContent = '4';
+    crumbs.inbox = '4 items need you · everything else was handled';
+  }
+
   // upvotes on coming-soon agents
   document.querySelectorAll('.upvote').forEach(b => b.addEventListener('click', () => {
     const base = parseInt(b.dataset.votes, 10);
@@ -1277,11 +1669,10 @@ read_by: all agents, before every action
      meta:'<span><b>Cited by:</b> 2 agents since</span><span><b>Evidence:</b> 12 posts, 90 days</span>',
      actions:['Open learning','Archive']}
   ];
-  const ibItems = document.querySelectorAll('.ib-item');
-  ibItems.forEach(item => item.addEventListener('click', () => {
-    ibItems.forEach(n => n.classList.toggle('on', n === item));
+  function selectIb(item) {
+    document.querySelectorAll('.ib-item').forEach(n => n.classList.toggle('on', n === item));
     const d = IB[parseInt(item.dataset.ib, 10)];
-    const HUES = {in:'hue-b', rd:'hue-y', seo:'hue-v', x:'hue-k'};
+    const HUES = {in:'hue-b', rd:'hue-y', seo:'hue-v', x:'hue-k', out:'hue-p'};
     const who = document.getElementById('dt-who');
     who.textContent = d.who;
     who.className = 'who ' + (HUES[d.who] || '');
@@ -1295,16 +1686,20 @@ read_by: all agents, before every action
     document.getElementById('dt-actions').innerHTML = d.actions.map((a, i) =>
       `<button class="btn-c${i < 2 ? ' grow' : ''}"${i > 0 ? ' data-variant="outline"' : ''} style="padding:9px ${i > 1 ? '14px' : '0'}">${a}</button>`
     ).join('');
-  }));
+  }
+  document.querySelectorAll('.ib-item').forEach(item => item.addEventListener('click', () => selectIb(item)));
 
   // chat collapse
   document.querySelector('.chat-h').addEventListener('click', () => {
     document.querySelector('.chat').classList.toggle('min');
   });
 
-  // autonomy segmented control
-  const seg = document.getElementById('autonomy-seg');
-  seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  }));
+  // autonomy segmented controls
+  ['autonomy-seg', 'autonomy-seg-out'].forEach(id => {
+    const seg = document.getElementById(id);
+    if (!seg) return;
+    seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    }));
+  });
 </script>
